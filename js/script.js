@@ -28,18 +28,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (themeButton) {
 
-        function setTheme(theme) {
+       function setTheme(theme) {
 
-            if (theme === "light") {
-                document.documentElement.setAttribute("data-theme", "light");
-                themeButton.textContent = "🌙";
-            } else {
-                document.documentElement.removeAttribute("data-theme");
-                themeButton.textContent = "☀️";
-            }
+    if (theme === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+        themeButton.textContent = "🌙";
+        themeButton.setAttribute("aria-label", "Switch to dark mode");
+    } else {
+        document.documentElement.removeAttribute("data-theme");
+        themeButton.textContent = "☀️";
+        themeButton.setAttribute("aria-label", "Switch to light mode");
+    }
 
-            localStorage.setItem("ameen-theme", theme);
-        }
+    localStorage.setItem("ameen-theme", theme);
+}
 
         const savedTheme = localStorage.getItem("ameen-theme") || "dark";
         setTheme(savedTheme);
